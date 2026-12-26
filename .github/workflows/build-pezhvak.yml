@@ -80,19 +80,20 @@ jobs:
             exit 1
           fi
           mkdir -p output_apk
-          cp "${APK_PATH}" output_apk/Pezhvak-v1.1.1-debug.apk
-          ls -lh output_apk/Pezhvak-v1.1.1-debug.apk
+          cp "${APK_PATH}" output_apk/Pezhvak-v1.1.2-debug.apk
+          ls -lh output_apk/Pezhvak-v1.1.2-debug.apk
 
       - name: Publish APK to GitHub Releases
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.1.1-build.${{ github.run_number }}
-          name: "پژواک v1.1.1 (Build #${{ github.run_number }})"
+          tag_name: v1.1.2-build.${{ github.run_number }}
+          name: "پژواک v1.1.2 (Build #${{ github.run_number }})"
           body: |
             نسخه جدید اپلیکیشن اندروید **پژواک (Pezhvak)** — توسعه: احسان شمسی
 
             امکانات این نسخه:
-            - اصلاح کامل مشکل خوانده شدن دستورالعمل لحن از روی متن با `systemInstruction` و حالت Verbatim سختگیرانه
+            - اصلاح ریشه‌ای خوانده شدن لحن با استاندارد رسمی Gemini 3.8 TTS (`speechMetadata`) و حذف کامل دستورالعمل از متن
+            - اولویت مدل‌های جدید `gemini-3.8-flash-tts` و `gemini-3.8-flash-lite-tts` و تگ‌های `<...>`
             - خروجی فشرده M4A (AAC) در بیت‌ریت‌های ۶۴، ۱۲۸ و ۱۹۲ kbps
             - کاهش خودکار موزیک پس‌زمینه (Audio Ducking) بر اساس RMS
             - تولید هم‌زمان و خروجی زیرنویس SRT هماهنگ با صدا
@@ -101,8 +102,8 @@ jobs:
             - ویرایش دقیق روی موج صوتی (نگه‌داشتن، برش، سکوت، بازتولید بخش و واگرد)
             - دریافت مستقیم متن از سایر اپ‌ها و ویجت صفحه اصلی
 
-            فایل `Pezhvak-v1.1.1-debug.apk` را مستقیماً از همین بخش دانلود و نصب کنید.
-          files: output_apk/Pezhvak-v1.1.1-debug.apk
+            فایل `Pezhvak-v1.1.2-debug.apk` را مستقیماً از همین بخش دانلود و نصب کنید.
+          files: output_apk/Pezhvak-v1.1.2-debug.apk
           make_latest: true
           draft: false
           prerelease: false
@@ -110,6 +111,6 @@ jobs:
       - name: Upload APK Artifact (fallback)
         uses: actions/upload-artifact@v4
         with:
-          name: Pezhvak-v1.1.1-APK
-          path: output_apk/Pezhvak-v1.1.1-debug.apk
+          name: Pezhvak-v1.1.2-APK
+          path: output_apk/Pezhvak-v1.1.2-debug.apk
           retention-days: 30
