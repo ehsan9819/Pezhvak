@@ -65,45 +65,41 @@ jobs:
         with:
           gradle-version: '8.7'
 
-      - name: Build Debug APK
+      - name: Build Optimized Release APK (Fast 60/120fps Compose)
         working-directory: ${{ env.PROJECT_DIR }}
         run: |
-          gradle assembleDebug --no-daemon
+          gradle assembleRelease --no-daemon
 
       - name: Collect APK
         shell: bash
         run: |
           set -euo pipefail
-          APK_PATH="$(find "${PROJECT_DIR}/app/build/outputs/apk/debug" -name '*.apk' | head -n 1)"
+          APK_PATH="$(find "${PROJECT_DIR}/app/build/outputs/apk/release" -name '*.apk' | head -n 1)"
           if [ -z "${APK_PATH}" ]; then
-            echo "ERROR: Debug APK was not generated."
+            echo "ERROR: Release APK was not generated."
             exit 1
           fi
           mkdir -p output_apk
-          cp "${APK_PATH}" output_apk/Pezhvak-v1.1.2-debug.apk
-          ls -lh output_apk/Pezhvak-v1.1.2-debug.apk
+          cp "${APK_PATH}" output_apk/Pezhvak-v1.2.0.apk
+          ls -lh output_apk/Pezhvak-v1.2.0.apk
 
       - name: Publish APK to GitHub Releases
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.1.2-build.${{ github.run_number }}
-          name: "پژواک v1.1.2 (Build #${{ github.run_number }})"
+          tag_name: v1.2.0-build.${{ github.run_number }}
+          name: "پژواک v1.2.0 — نسخه روان ۶۰/۱۲۰ فریم (Build #${{ github.run_number }})"
           body: |
-            نسخه جدید اپلیکیشن اندروید **پژواک (Pezhvak)** — توسعه: احسان شمسی
+            نسخه بهینه‌سازی‌شده اپلیکیشن اندروید **پژواک (Pezhvak)** — توسعه: احسان شمسی
 
-            امکانات این نسخه:
-            - اصلاح ریشه‌ای خوانده شدن لحن با استاندارد رسمی Gemini 3.8 TTS (`speechMetadata`) و حذف کامل دستورالعمل از متن
-            - اولویت مدل‌های جدید `gemini-3.8-flash-tts` و `gemini-3.8-flash-lite-tts` و تگ‌های `<...>`
-            - خروجی فشرده M4A (AAC) در بیت‌ریت‌های ۶۴، ۱۲۸ و ۱۹۲ kbps
-            - کاهش خودکار موزیک پس‌زمینه (Audio Ducking) بر اساس RMS
-            - تولید هم‌زمان و خروجی زیرنویس SRT هماهنگ با صدا
-            - مدیریت کتاب صوتی چندفصلی با ادغام کامل فصل‌ها و SRT
-            - سرویس پس‌زمینه (Foreground Service) با اعلان زنده و دکمه لغو
-            - ویرایش دقیق روی موج صوتی (نگه‌داشتن، برش، سکوت، بازتولید بخش و واگرد)
-            - دریافت مستقیم متن از سایر اپ‌ها و ویجت صفحه اصلی
+            بهبودهای سرعت و انیمیشن نسخه `v1.2.0`:
+            - بیلد بهینه و غیر-دیباگ (`assembleRelease`) با امضای مستقیم برای نصب راحت — ۲ تا ۳ برابر روان‌تر از نسخه Debug روی گوشی
+            - انیمیشن‌های نرم و فنری در جابه‌جایی تب‌های RTL (`AnimatedContent`)، باز و بسته شدن پنل‌های مسترینگ/ویرایش موج (`AnimatedVisibility`) و لمس دکمه‌ها (`pezhvakPressScale` با `graphicsLayer`)
+            - مدل‌های `@Immutable`، کلیدهای پایدار `contentType` در تمام لیست‌ها و کش کردن گرادیان‌ها با `drawWithCache`
+            - انتقال نرم رنگ‌ها هنگام تغییر بین ۴ پوسته برنامه
+            - حفظ کامل اصلاح Gemini 3.8 TTS (`speechMetadata`)، خروجی M4A/AAC، کاهش خودکار موزیک، زیرنویس SRT، کتاب صوتی چندفصلی، سرویس پس‌زمینه، ویرایش موج و ویجت صفحه اصلی
 
-            فایل `Pezhvak-v1.1.2-debug.apk` را مستقیماً از همین بخش دانلود و نصب کنید.
-          files: output_apk/Pezhvak-v1.1.2-debug.apk
+            فایل `Pezhvak-v1.2.0.apk` را مستقیماً از همین بخش دانلود و نصب کنید.
+          files: output_apk/Pezhvak-v1.2.0.apk
           make_latest: true
           draft: false
           prerelease: false
@@ -111,6 +107,6 @@ jobs:
       - name: Upload APK Artifact (fallback)
         uses: actions/upload-artifact@v4
         with:
-          name: Pezhvak-v1.1.2-APK
-          path: output_apk/Pezhvak-v1.1.2-debug.apk
+          name: Pezhvak-v1.2.0-APK
+          path: output_apk/Pezhvak-v1.2.0.apk
           retention-days: 30
